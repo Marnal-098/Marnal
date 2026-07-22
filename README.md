@@ -1,47 +1,47 @@
+
+
 --เตรียมข้อมูลที่มีค่า Null 
-INSERT INTO Employees(FirstName, UserName, Password)
-VALUES ('มะนาว', 'Marnal', '120');
+Insert into Empioyees(FirstName, UserName,Password)
+values ('มะนาว','Marnal','120')
 
-INSERT INTO Employees(FirstName, UserName, Password)
-VALUES ('ไอซ์', 'Ice', '954');
+Insert into Empioyees(FirstName, UserName,Password)
+values ('ไอซ์','','Ice','954')
 
---ต้องการข้อมูลของพนักงานที่ยังไม่ทราบนามสกุล
-SELECT * FROM Employees
-WHERE LastName IS NULL OR LastName = '';
+--ต้องการข้อมูลของพนังงาที่ยังไม่ทราบนามสกุล
+Select*from Employees
+where LasName is null or lasrname =''
+--ต้องการคำนำหน้าชื่อนามสกุลขอบงพนักงานทุกคนและอยู่ในช่องเดียวกัน
+Select Titele+FirstName+''+lastname as ชื่อนามสกุลพนักงาน
+from Employees
 
---ต้องการคำนำหน้าชื่อนามสกุลของพนักงานทุกคนและอยู่ในช่องเดียวกัน
---ใช้ ISNULL ครอบเพื่อไม่ให้ค่า NULL ทำให้ผลลัพธ์กลายเป็นค่าว่าง
-SELECT ISNULL(Title, '') + ' ' + FirstName + ' ' + ISNULL(LastName, '') AS ชื่อนามสกุลพนักงาน
-FROM Employees;
-
-SELECT FirstName + ' ' + ISNULL(LastName, '') AS ชื่อนามสกุล
-FROM Employees;
-
+Select FirstName+''+Lastname as
+from Emplyees
 ------------------------------------------------
---กรณีเงื่อนไขเป็นวันที่
-SELECT * FROM Receipts
-WHERE ReceiptDate = '2013-02-10'; --ตรงตามวัน
+--กรณีเงื่ยนไขเป็นวันที่
+Select * from Receipts
+where ReceiptData <'2013/02/10' --ตรงตามวัน
 
-SELECT * FROM Receipts
-WHERE ReceiptDate < '2013-02-10'; --ก่อนวันที่
+Select * from Receipts
+where ReceiptData <'2013/02/10' --ก่อนวันที่
 
-SELECT * FROM Receipts
-WHERE ReceiptDate BETWEEN '2013-02-01' AND '2013-02-07';
+Select * from Receipts
+where ReceiptData between '2013/02/01' and '2013-02-07'
+--ใช้ Funtion Year(), Month() มาช่วงเงื่อนไง
+Select * from Receipts
+where year(ReceiptData) = 2013   --ปี 2013 ทั้งหมด
 
---ใช้ Function Year(), Month() มาช่วยเงื่อนไข
-SELECT * FROM Receipts
-WHERE YEAR(ReceiptDate) = 2013; --ปี 2013 ทั้งหมด
-
-SELECT * FROM Receipts
-WHERE YEAR(ReceiptDate) = 2013 AND MONTH(ReceiptDate) = 2;
+Select * from Receipts
+where year(ReceiptData) = 2013 and month(ReceiptData)=2
 
 
-SELECT ProductID, ProductName, UnitPrice, UnitsInStock
-FROM Products
-ORDER BY UnitPrice DESC;
+Select PropuctID, ProductName, UnitPrice, UnitsInStock
+from products
+order by UnitPrice desc
 
-SELECT * FROM Products
-ORDER BY CategoryID;
+Select *from products
+order by CategoryID
 
-SELECT TOP (3) * FROM Products
-ORDER BY UnitsInStock;
+select top(3) * from products
+order by UnitsInStock
+
+
